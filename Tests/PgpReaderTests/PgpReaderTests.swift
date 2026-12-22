@@ -7,7 +7,8 @@ import XCTest
 /// line that starts with a dash.
 final class PgpReaderTests: XCTestCase {
     static func data(_ name: String) throws -> Data {
-        let url = try XCTUnwrap(Bundle.module.url(forResource: "Resources/\(name)", withExtension: nil))
+        // Bundle's own lookup crashes in Foundation on Linux with Swift 5.9 for a file in a subfolder.
+        let url = try XCTUnwrap(Bundle.module.resourceURL).appendingPathComponent("Resources/\(name)")
         return try Data(contentsOf: url)
     }
 
